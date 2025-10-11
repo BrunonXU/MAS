@@ -120,9 +120,9 @@ def generate_round_sequential_1(question: Dict[str, str], agents: List[Dict[str,
         time.sleep(0.6)
     return round_dialogue
 
-
 def generate_multiagent_discussion_1(question: Dict[str, str]) -> Dict[str, Any]:
-    agents = generate_agent_pool(8)
+    anum = random.randint(6, 8)
+    agents = generate_agent_pool(anum)
     agents_sorted = sorted(agents, key=lambda a: a["agent_id"])
     all_rounds = []
     prev_context = ""
@@ -203,7 +203,8 @@ def generate_round_sequential_2(
     return all_rounds, global_context
 
 def generate_multiagent_discussion_2(question: Dict[str, str]) -> Dict[str, Any]:
-    agents = generate_agent_pool(4)
+    anum = random.randint(4, 5)
+    agents = generate_agent_pool(anum)
     agents_sorted = sorted(agents, key=lambda a: a["agent_id"])
 
     all_rounds, global_context = generate_round_sequential_2(
@@ -309,7 +310,8 @@ def generate_round_sequential_3(
 
 def generate_multiagent_discussion_3(question: Dict[str, str]) -> Dict[str, Any]:
     hub = generate_agent_pool(1, start_from=0)[0]   # 生成 A0
-    leaves = generate_agent_pool(3, start_from=1)
+    anum = random.randint(3, 4)
+    leaves = generate_agent_pool(anum, start_from=1)
     leaves_sorted = sorted(leaves, key=lambda a: a["agent_id"])
 
     all_rounds, global_context = generate_round_sequential_3(
@@ -336,42 +338,63 @@ def generate_multiagent_discussion_3(question: Dict[str, str]) -> Dict[str, Any]
     return sample
 
 
-def main_test_subset(num_samples: int = 2, concurrent_workers: int = 2):
-    dataset = load_dataset("cais/mmlu", "high_school_mathematics")['test']
-    if not os.path.exists(OUTPUT_FILE):
-        open(OUTPUT_FILE, "w", encoding="utf-8").close()
+def main_test_subset(start_idx: int = 0, end_idx: int = 10, concurrent_workers: int = 2):
+    """
+    实时写入 + 打标进度记录 + 范围选择版本
+    """
+    dataset = load_dataset("cais/mmlu", "all")['test']
+    os.makedirs("output", exist_ok=True)
+    
+    OUTPUT_FILE = "output/mmlu_multiagent_dataset.jsonl"
+    HISTORY_FILE = "output/mmlu_label_history.txt"
+
+    # 已完成的编号记录
+    done_indices = set()
+    if os.path.exists(HISTORY_FILE):
+        with open(HISTORY_FILE, "r", encoding="utf-8") as hf:
+            done_indices = set(int(x.strip()) for x in hf if x.strip().isdigit())
+
+    # 确定要打标的切片范围
+    selected_indices = list(range(start_idx, min(end_idx + 1, len(dataset))))
+    selected_indices = [i for i in selected_indices if i not in done_indices]
+
+    print(f"🔹 目标范围: {start_idx}–{end_idx} ({len(selected_indices)} 个未完成样本)")
+    print(f"🔹 已完成 {len(done_indices)} 个样本，将跳过这些编号")
 
     def process_question(i):
         question_data = dataset[i]
         question_text = question_data['question'] + "\nChoices: " + ", ".join(question_data['choices'])
-        random_number = random.randint(1, 3)
-        if random_number == 1:
-            sample = generate_multiagent_discussion_1({
-                "topic": question_data['subject'],
-                "question": question_text
-            })
-        elif random_number == 2:
-            sample = generate_multiagent_discussion_2({
-                "topic": question_data['subject'],
-                "question": question_text
-            })
-        elif random_number == 3:
-            sample = generate_multiagent_discussion_3({
-                "topic": question_data['subject'],
-                "question": question_text
-            })
-        return sample
+        qinfo = {"topic": question_data['subject'], "question": question_text}
+        r = random.randint(1, 3)
+        if r == 1:
+            sample = generate_multiagent_discussion_1(qinfo)
+        elif r == 2:
+            sample = generate_multiagent_discussion_2(qinfo)
+        else:
+            sample = generate_multiagent_discussion_3(qinfo)
+        sample["sample_id"] = i
+        return i, sample
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrent_workers) as executor:
-        results = list(tqdm(executor.map(process_question, range(min(num_samples, len(dataset)))),
-                            total=min(num_samples, len(dataset)),
-                            desc="Generating samples"))
+        futures = {executor.submit(process_question, i): i for i in selected_indices}
 
-    with open(OUTPUT_FILE, "a", encoding="utf-8") as f:
-        for sample in results:
-            f.write(json.dumps(sample, ensure_ascii=False) + "\n")
+        for future in tqdm(concurrent.futures.as_completed(futures),
+                           total=len(selected_indices),
+                           desc=f"打标 {start_idx}–{end_idx}"):
+            try:
+                idx, sample = future.result()
+                # 实时写入
+                with open(OUTPUT_FILE, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(sample, ensure_ascii=False) + "\n")
+                # 写入历史文件
+                with open(HISTORY_FILE, "a", encoding="utf-8") as hf:
+                    hf.write(str(idx) + "\n")
+            except Exception as e:
+                print(f"[Error] 样本 {futures[future]} 处理失败: {e}")
 
-    print(f"\n✅ Done. {min(num_samples, len(dataset))} samples appended to {OUTPUT_FILE}")
+    print(f"\n✅ 范围 {start_idx}–{end_idx} 打标完成，结果写入 {OUTPUT_FILE}")
+    print(f"📝 已更新历史记录 {HISTORY_FILE}")
+
 
 if __name__ == "__main__":
-    main_test_subset(num_samples=6, concurrent_workers=CONCURRENT_BATCH)
+    main_test_subset(start_idx=10000, end_idx=10003, concurrent_workers=CONCURRENT_BATCH)
