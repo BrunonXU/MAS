@@ -1,1 +1,4 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=20746431&assignment_repo_type=AssignmentRepo)
+1. 设置环境变量 export OPENAI_API_KEY="your api key"
+2. 更改代码参数 open datasets/lable.py, change main_test_subset(start_idx=your start idx, end_idx=your end idx, concurrent_workers=CONCURRENT_BATCH),
+3. cd datasets
+4. python3 lable.py
