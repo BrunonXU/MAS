@@ -1,0 +1,9 @@
+{
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "add_behavior_feats": true,
+  "hidden": 256,
+  "num_layers": 2,
+  "dropout": 0.3,
+  "use_gat": false,
+  "seed": 42
+}
