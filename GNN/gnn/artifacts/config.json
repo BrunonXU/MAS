@@ -1,0 +1,11 @@
+{
+  "embedder": "intfloat/e5-base-v2",
+  "use_gat": false,
+  "hidden": 256,
+  "num_layers": 2,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 16,
+  "epochs": 30
+}
