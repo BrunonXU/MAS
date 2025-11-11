@@ -1,6 +1,4 @@
-Here’s your README section rewritten in clear, natural English:
 
----
 
 ### 1. Set Environment Variable
 
