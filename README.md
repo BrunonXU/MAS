@@ -1,13 +1,47 @@
-1. 设置环境变量 export OPENAI_API_KEY="your api key"
+Here’s your README section rewritten in clear, natural English:
 
-#推荐把openaikey保存在同目录.env文件 
-OPENAI_API_KEY=sk...........
+---
 
-2. 更改代码参数 open datasets/lable.py, change main_test_subset(start_idx=your start idx, end_idx=your end idx, concurrent_workers=CONCURRENT_BATCH),
+### 1. Set Environment Variable
 
-3. cd datasets
+```bash
+export OPENAI_API_KEY="your api key"
+```
 
-4. python3 lable.py
+💡 *Tip:* It’s recommended to store your OpenAI API key in a `.env` file in the same directory:
 
-5.lable_prompttest.py用于改进新的prompt后输出结果，可以用evaluate_jsonl.py来验证结果
-#python .\datasets\evaluate_jsonl.py .\output\new60.jsonl --by-type
+```
+OPENAI_API_KEY=sk-...........
+```
+
+---
+
+### 2. Modify Code Parameters
+
+Open `datasets/lable.py` and update the function call:
+
+```python
+main_test_subset(start_idx=your_start_idx, end_idx=your_end_idx, concurrent_workers=CONCURRENT_BATCH)
+```
+
+---
+
+### 3. Run Labeling Script
+
+```bash
+cd datasets
+python3 lable.py
+```
+
+---
+
+### 4. Test New Prompts
+
+Use `lable_prompttest.py` to generate results with improved prompts.
+You can evaluate the results using `evaluate_jsonl.py`:
+
+```bash
+python datasets/evaluate_jsonl.py output/new60.jsonl --by-type
+```
+
+---
