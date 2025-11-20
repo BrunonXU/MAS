@@ -1,0 +1,13 @@
+# server/requirements.txt
+fastapi
+uvicorn[standard]
+
+torch
+transformers
+sentence-transformers
+torch-geometric
+
+numpy
+scipy
+pydantic
+python-dotenv
