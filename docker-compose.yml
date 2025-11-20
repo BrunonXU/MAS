@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: mas-backend
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_DIR: /app/LLM/Qwen29900/Qwen29900
+      GNN_ARTIFACTS: /app/GNN/gnn/artifacts
+      TEXT_MAX_CHARS: "4096"
+    volumes:
+      - ./LLM:/app/LLM
+      - ./GNN:/app/GNN
+
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mas-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
