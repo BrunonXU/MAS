@@ -9,6 +9,7 @@
 
 import os, json, itertools, threading, traceback
 from typing import List, Dict, Optional, Any, Tuple
+from pathlib import Path
 
 import torch
 import torch.nn as nn
@@ -18,8 +19,9 @@ import numpy as np
 from fastapi import FastAPI, Request
 from pydantic import BaseModel, Field
 
-from transformers import AutoTokenizer, AutoModelForCausalLM
+from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
 from torch_geometric.nn import SAGEConv, GATConv
+from sentence_transformers import SentenceTransformer
 
 # ===================== Config =====================
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -289,8 +291,7 @@ def _load_gnn_once():
 
     # 1) sentence embedder
     if _SENT_EMB is None:
-        emb_name = _CFG.get("embedder") or "intfloat/e5-base-v2"
-        from sentence_transformers import SentenceTransformer
+        emb_name = _CFG.get("embedder") or "/app/GNN/embedder/e5"
         _SENT_EMB = SentenceTransformer(emb_name, device=("cuda" if torch.cuda.is_available() else "cpu"))
         _EMB_DIM = _SENT_EMB.get_sentence_embedding_dimension()
         print(f"[GNN] embedder: {emb_name} (dim={_EMB_DIM})")
@@ -451,3 +452,31 @@ async def generate(request: Request):
 @app.get("/health")
 def health():
     return {"status": "ok", "device": device, "torch": torch.__version__}
+
+E5_MODEL_NAME = "intfloat/e5-base-v2"
+E5_LOCAL_DIR = Path("/app/GNN/embedder/e5")
+
+def ensure_e5_embedder():
+    """
+    Ensure the local E5 embedder exists.
+    If not found, automatically download to /app/GNN/embedder/e5
+    """
+    E5_LOCAL_DIR.mkdir(parents=True, exist_ok=True)
+
+    if any(E5_LOCAL_DIR.iterdir()):
+        print(f"[E5] Found existing embedder at {E5_LOCAL_DIR}, skip download.")
+        return
+
+    print(f"[E5] No E5 embedder found at {E5_LOCAL_DIR}. Downloading {E5_MODEL_NAME} ...")
+
+    try:
+        model = SentenceTransformer(E5_MODEL_NAME)
+        model.save(str(E5_LOCAL_DIR))
+        print(f"[E5] Download completed and saved to {E5_LOCAL_DIR}.")
+    except Exception as e:
+        print("[E5] ERROR during download:", e)
+        raise
+
+@app.on_event("startup")
+def startup_event():
+    ensure_e5_embedder()

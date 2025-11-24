@@ -1,0 +1,11 @@
+# server/requirements.txt
+fastapi
+uvicorn[standard]
+
+transformers==4.57.1
+sentence-transformers
+
+numpy
+scipy
+pydantic
+python-dotenv
