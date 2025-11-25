@@ -1,4 +1,4 @@
-
+# Dataset Labeling Workflow
 
 ### 1. Set Environment Variable
 
@@ -35,7 +35,7 @@ python3 lable.py
 
 ### 4. Test New Prompts
 
-Use `lable_prompttest.py` to generate results with improved prompts.
+Use `lable_prompttest.py` to generate results with improved prompts.  
 You can evaluate the results using `evaluate_jsonl.py`:
 
 ```bash
@@ -47,4 +47,6 @@ python datasets/evaluate_jsonl.py output/new60.jsonl --by-type
 ### 5. Document Introduction
 
 The multiple files in this folder were successfully labeled for each team member, and our dataset was ultimately compiled by integrating these files.
+
 ---
+
