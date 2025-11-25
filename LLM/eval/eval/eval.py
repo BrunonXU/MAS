@@ -2,11 +2,10 @@ import json
 from collections import defaultdict
 
 def simple_evaluation(file_path):
-    """简化版评测"""
     predictions = []
     ground_truths = []
     
-    # 加载数据
+    # Load data
     with open(file_path, 'r', encoding='utf-8') as f:
         for line in f:
             parts = line.strip().split('\t')
@@ -19,7 +18,7 @@ def simple_evaluation(file_path):
                 except:
                     continue
     
-    # 统计每个类别的 TP, FP, FN
+    # Statistics of TP, FP, FN for each category
     stats = defaultdict(lambda: {'tp': 0, 'fp': 0, 'fn': 0})
     
     for pred, gt in zip(predictions, ground_truths):
@@ -35,8 +34,8 @@ def simple_evaluation(file_path):
                 stats[pred_label]['fp'] += 1
                 stats[gt_label]['fn'] += 1
     
-    # 计算指标
-    print("类别\t精确率\t召回率\tF1分数\t支持度")
+    # calculated metrics
+    print("Category, Accuracy, Recall, F1 Score, Support")
     print("-" * 50)
     
     for label, data in stats.items():
@@ -49,5 +48,5 @@ def simple_evaluation(file_path):
         
         print(f"{label}\t{precision:.4f}\t{recall:.4f}\t{f1:.4f}\t{support}")
 
-# 运行简化版
+# Run Simplified Version
 simple_evaluation("results.txt")
