@@ -1,5 +1,5 @@
 {
-  "embedder": "intfloat/e5-base-v2",
+  "embedder": "/app/GNN/embedder/e5",
   "use_gat": false,
   "hidden": 256,
   "num_layers": 2,
