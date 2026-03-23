@@ -1,25 +1,25 @@
-# MAS Backend (GNN + LLM)
+# MAS 后端（GNN + LLM）
 
-A lightweight FastAPI backend that provides a unified inference API for two engines:
+轻量级 FastAPI 后端，为两个引擎提供统一推理 API：
 
-- **GNN Engine** – Classifies agent types in multi-agent dialogues and generates 5‑dimension risk scores.  
-- **LLM Engine** – Uses a local LLM (e.g., Qwen) to produce agent labels and applies the same risk‑mapping logic.
+- **GNN 引擎** — 对多 Agent 对话中的 Agent 类型进行分类，并生成 5 维风险评分。  
+- **LLM 引擎** — 使用本地 LLM（如 Qwen）生成 Agent 标签，并应用相同的风险映射逻辑。
 
-The backend exposes two public endpoints:
+后端暴露两个公开端点：
 
-- `POST /generate` – Main inference interface  
-- `GET /health` – Health‑check interface  
+- `POST /generate` — 主推理接口  
+- `GET /health` — 健康检查接口  
 
 ---
 
-## 1. Installation
+## 1. 安装
 
-### Install dependencies
+### 安装依赖
 ```bash
 pip install fastapi uvicorn torch torch-geometric transformers sentence-transformers numpy requests
 ```
 
-### Environment variables
+### 环境变量
 ```bash
 export MODEL_DIR=/path/to/LLM
 export GNN_ARTIFACTS=/path/to/GNN/artifacts
@@ -27,22 +27,22 @@ export GNN_ARTIFACTS=/path/to/GNN/artifacts
 
 ---
 
-## 2. Running the Server
+## 2. 启动服务
 
-Start the FastAPI server:
+启动 FastAPI 服务器：
 ```bash
 uvicorn server:app --host 0.0.0.0 --port 8000
 ```
 
-Endpoints:
+端点：
 - `GET /health`
 - `POST /generate`
 
 ---
 
-## 3. API Specification
+## 3. API 规范
 
-### 3.1 Request (POST /generate)
+### 3.1 请求（POST /generate）
 ```json
 {
   "engine": "gnn",
@@ -66,7 +66,7 @@ Endpoints:
 }
 ```
 
-### 3.2 Response Example
+### 3.2 响应示例
 ```json
 {
   "engine": "gnn",
@@ -86,17 +86,17 @@ Endpoints:
 
 ---
 
-## 4. Smoke Test
+## 4. 冒烟测试
 
 ```bash
 export BACKEND_URL=http://localhost:8000
 python backend_smoke_test.py
 ```
 
-This script validates `/health` and tests both engines with a demo conversation.
+该脚本验证 `/health` 端点，并使用示例对话测试两个引擎。
 
 ---
 
-## 5. Notes
-- Automatically ensures the sentence‑embedding model (E5) is available.
-- Risk mapping uses a contribution matrix + topology weights.
+## 5. 说明
+- 自动确保句子嵌入模型（E5）可用。
+- 风险映射使用贡献矩阵 + 拓扑权重。

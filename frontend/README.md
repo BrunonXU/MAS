@@ -1,13 +1,12 @@
 
-  # UI Prototype
-The UI Prototype is available at https://www.figma.com/design/cDTb1kFsqxWZ3JDDr6KVJH/Untitled?node-id=0-1&m=dev&t=4hJ0piMVFs09o8Lv-1.
+  # UI 原型
+UI 原型设计稿地址：https://www.figma.com/design/cDTb1kFsqxWZ3JDDr6KVJH/Untitled?node-id=0-1&m=dev&t=4hJ0piMVFs09o8Lv-1
 
-  ## Running the code
+  ## 运行代码
 
-  Run `npm i` to install the dependencies.
+  运行 `npm i` 安装依赖。
 
-  Run `npm run dev` to start the development server.
+  运行 `npm run dev` 启动开发服务器。
 
-  ## test 
+  ## 测试 
   npm run test
-  

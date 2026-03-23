@@ -1,35 +1,35 @@
-# Baseline & GNN Models
+# 基线模型与 GNN 模型
 
-This directory contains all model-related components used in our MAS Abnormal-Agent Detection project. It includes the baseline model, the enhanced GNN model, and the embedding modules required for GNN inference. Below is an overview of each folder.
+本目录包含 MAS 异常 Agent 检测项目中使用的所有模型相关组件，包括基线模型、增强版 GNN 模型以及 GNN 推理所需的嵌入模块。以下是各文件夹的概述。
 
 ---
 
 ## 📁 `baseline/`
 
-This folder contains the **baseline GNN (Graph Neural Network) model**, which serves as the initial reference system before introducing graph-based enhancements.
+此文件夹包含**基线 GNN（图神经网络）模型**，作为引入图增强之前的初始参考系统。
 
-- Includes preliminary model architectures.
-- All **training and evaluation code** is provided in the Jupyter notebook (`.ipynb`) files within this folder.
-- Used for comparison against the improved GNN model.
+- 包含初步模型架构。
+- 所有**训练和评估代码**均在此文件夹内的 Jupyter Notebook（`.ipynb`）文件中提供。
+- 用于与改进后的 GNN 模型进行对比。
 
 ---
 
 ## 📁 `gnn/`
 
-This folder contains our **enhanced GNN model**, which is the main classifier used in the final system.
+此文件夹包含我们的**增强版 GNN 模型**，即最终系统中使用的主分类器。
 
-- Implements graph-based anomaly detection for multi-agent systems.
-- Includes **training notebooks**, evaluation scripts, and ablation experiments.
-- The directory `gnn/artifacts/` stores the **trained GNN model files**, including:
-  - Model checkpoints  
-  - Configuration files  
-  - Any supplementary files generated during training  
+- 实现了面向多 Agent 系统的基于图的异常检测。
+- 包含**训练 Notebook**、评估脚本和消融实验。
+- `gnn/artifacts/` 目录存储**训练好的 GNN 模型文件**，包括：
+  - 模型检查点  
+  - 配置文件  
+  - 训练过程中生成的辅助文件  
 
-These artifacts are loaded by the backend server for inference.
+这些文件由后端服务器在推理时加载。
 
-Both `baseline/` and `gnn/` contain full **training and evaluation notebooks**, enabling complete reproduction of our model development process.  
-All trained models required at inference time are stored inside **`gnn/artifacts/`** and **`baseline/artifacts/`**.
+`baseline/` 和 `gnn/` 均包含完整的**训练和评估 Notebook**，可完整复现我们的模型开发过程。  
+推理时所需的所有训练模型存储在 **`gnn/artifacts/`** 和 **`baseline/artifacts/`** 中。
 
 ## 📁 `embedder/`
 
-This folder contains the **embedding models** required by the GNN classifier.
+此文件夹包含 GNN 分类器所需的**嵌入模型**。

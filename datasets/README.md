@@ -1,12 +1,12 @@
-# Dataset Labeling Workflow
+# 数据集标注工作流
 
-### 1. Set Environment Variable
+### 1. 设置环境变量
 
 ```bash
 export OPENAI_API_KEY="your api key"
 ```
 
-💡 *Tip:* It’s recommended to store your OpenAI API key in a `.env` file in the same directory:
+💡 *提示：* 建议将 OpenAI API Key 存储在同目录下的 `.env` 文件中：
 
 ```
 OPENAI_API_KEY=sk-...........
@@ -14,9 +14,9 @@ OPENAI_API_KEY=sk-...........
 
 ---
 
-### 2. Modify Code Parameters
+### 2. 修改代码参数
 
-Open `datasets/lable.py` and update the function call:
+打开 `datasets/lable.py` 并更新函数调用：
 
 ```python
 main_test_subset(start_idx=your_start_idx, end_idx=your_end_idx, concurrent_workers=CONCURRENT_BATCH)
@@ -24,7 +24,7 @@ main_test_subset(start_idx=your_start_idx, end_idx=your_end_idx, concurrent_work
 
 ---
 
-### 3. Run Labeling Script
+### 3. 运行标注脚本
 
 ```bash
 cd datasets
@@ -33,10 +33,10 @@ python3 lable.py
 
 ---
 
-### 4. Test New Prompts
+### 4. 测试新 Prompt
 
-Use `lable_prompttest.py` to generate results with improved prompts.  
-You can evaluate the results using `evaluate_jsonl.py`:
+使用 `lable_prompttest.py` 生成改进 prompt 后的结果。  
+可使用 `evaluate_jsonl.py` 评估结果：
 
 ```bash
 python datasets/evaluate_jsonl.py output/new60.jsonl --by-type
@@ -44,9 +44,8 @@ python datasets/evaluate_jsonl.py output/new60.jsonl --by-type
 
 ---
 
-### 5. Document Introduction
+### 5. 文档说明
 
-The multiple files in this folder were successfully labeled for each team member, and our dataset was ultimately compiled by integrating these files.
+本文件夹中的多个文件由各团队成员分别完成标注，最终数据集通过整合这些文件编译而成。
 
 ---
-

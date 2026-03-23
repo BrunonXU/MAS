@@ -1,41 +1,41 @@
-# 1. Installation Manual
+# 1. 安装手册
 
-This section provides all the steps required to run our MAS Abnormal-Agent Detection application.  
-Our system is fully dockerised, and the application can be launched with a single command once all model files are prepared.
+本节提供运行 MAS 异常 Agent 检测应用所需的全部步骤。  
+系统已完全容器化，准备好模型文件后，只需一条命令即可启动应用。
 
-## 1.1 Prerequisites
+## 1.1 前置要求
 
-Before starting the application, ensure the following are installed on your machine:
+启动应用前，请确保已安装以下软件：
 
-- **Docker Desktop** (Windows / macOS / Linux)  
+- **Docker Desktop**（Windows / macOS / Linux）  
   https://www.docker.com/products/docker-desktop/
 
-No other Python or Node.js dependencies need to be installed manually, as all environments will be created inside Docker containers.
+无需手动安装其他 Python 或 Node.js 依赖，所有环境将在 Docker 容器内自动创建。
 
-## 1.2 Download Required LLM Model Weights (Qwen 2.5)
+## 1.2 下载 LLM 模型权重（Qwen 2.5）
 
-Our backend includes a local LLM inference component using a fine-tuned **Qwen 2.5** model.  
-Due to GitHub’s 100 MB file size limit, the model weights **cannot** be included in the repository and must be downloaded manually.
+后端包含一个使用微调 **Qwen 2.5** 模型的本地 LLM 推理组件。  
+由于 GitHub 的 100 MB 文件大小限制，模型权重**无法**包含在仓库中，需要手动下载。
 
-### Download link
+### 下载链接
 
-Model files are available at:  
+模型文件可从以下地址获取：  
 https://drive.google.com/drive/folders/1ekNJG-zwi-K1CDS2spmuIAdqNB3_-p9j
 
-### Required file
+### 所需文件
 
-Please download and extract **Qwen29900.zip**.  
-Inside the extracted folder, locate:
+请下载并解压 **Qwen29900.zip**。  
+在解压后的文件夹中找到：
 
 ```
 Qwen29900/Qwen29900/model.safetensors
 ```
 
-This file is approximately **1 GB**, which exceeds GitHub’s upload size limit.
+该文件约 **1 GB**，超出了 GitHub 的上传大小限制。
 
-### Place the file in the project directory
+### 将文件放置到项目目录
 
-Copy the downloaded file into:
+将下载的文件复制到：
 
 ```
 capstone-project-25t3-9900-f14b-bread/
@@ -45,7 +45,7 @@ capstone-project-25t3-9900-f14b-bread/
             model.safetensors
 ```
 
-Expected structure:
+预期目录结构：
 
 ```
 LLM/
@@ -59,91 +59,91 @@ LLM/
         model.safetensors
 ```
 
-After placing the file correctly, **no further model downloads are required**.
+正确放置文件后，**无需再下载其他模型文件**。
 
-## 1.3 Starting the Application
+## 1.3 启动应用
 
-Navigate to the project root:
+进入项目根目录：
 
 ```bash
 cd capstone-project-25t3-9900-f14b-bread
 ```
 
-Build and start all services:
+构建并启动所有服务：
 
 ```bash
 docker compose up --build
 ```
 
-Docker will:
+Docker 将会：
 
-- Build the backend FastAPI container  
-- Build the frontend React app container  
-- Load all GNN model artifacts and download the embedder  
-- Load the local Qwen LLM  
-- Expose the frontend and backend ports  
-- Test the front-end and back-end  
+- 构建后端 FastAPI 容器  
+- 构建前端 React 应用容器  
+- 加载所有 GNN 模型文件并下载嵌入模型  
+- 加载本地 Qwen LLM  
+- 暴露前端和后端端口  
+- 测试前端和后端  
 
-## 1.4 Accessing the Application
+## 1.4 访问应用
 
-### Frontend
+### 前端
 
-Open:
+打开：
 
 ```
 http://localhost:3000
 ```
 
-### Backend (FastAPI)
+### 后端（FastAPI）
 
-Health check:
+健康检查：
 
 ```
 http://localhost:8000/health
 ```
 
-Agent classification API:
+Agent 分类 API：
 
 ```
 POST http://localhost:8000/generate
 ```
 
-## 1.5 Stopping the Application
+## 1.5 停止应用
 
-Stop all containers:
+停止所有容器：
 
 ```
 Ctrl + C
 ```
 
-Cleanup (optional):
+清理（可选）：
 
 ```bash
 docker compose down
 ```
 
-## 1.6 User Manual
+## 1.6 使用手册
 
-### Step 1 — Open the Application
+### 步骤 1 — 打开应用
 
-Navigate to:
+访问：
 
 ```
 http://localhost:3000
 ```
 
-The UI will load the main MAS Abnormal-Agent Detection interface.  
-The **left side** contains a large text input box for dialogue JSON.
+界面将加载 MAS 异常 Agent 检测主界面。  
+**左侧**包含一个用于输入对话 JSON 的大文本框。
 
-### Step 2 — Load a Test Example
+### 步骤 2 — 加载测试样例
 
-Test files are located at:
+测试文件位于：
 
 ```
 capstone-project-25t3-9900-f14b-bread/server/client_test_min.jsonl
 ```
 
-Each line contains a complete test conversation entry:
+每行包含一条完整的测试对话记录：
 
 ```json
 {
@@ -160,31 +160,31 @@ Each line contains a complete test conversation entry:
 }
 ```
 
-These examples come from our **model evaluation test set**.
+这些样例来自我们的**模型评估测试集**。
 
-### Step 3 — Copy Into UI
+### 步骤 3 — 粘贴到界面
 
-1. Open the `.jsonl` file  
-2. Copy one entire JSON object (single line)  
-3. Paste into the left input box  
+1. 打开 `.jsonl` 文件  
+2. 复制一整条 JSON 对象（单行）  
+3. 粘贴到左侧输入框  
 
-### Step 4 — Choose Engine & MAS Type
+### 步骤 4 — 选择引擎和 MAS 类型
 
-Options:
+选项：
 
-#### Engines
-- **GNN Engine** — fast graph-based anomaly detection  
-- **LLM Engine** — Qwen-based reasoning and classification  
+#### 引擎
+- **GNN 引擎** — 基于图的快速异常检测  
+- **LLM 引擎** — 基于 Qwen 的推理与分类  
 
-#### MAS Types
-- Chain  
-- Fully Connected  
-- Star  
+#### MAS 类型
+- 链式拓扑  
+- 全连接拓扑  
+- 星形拓扑  
 
-### Step 5 — Generate Results
+### 步骤 5 — 生成结果
 
-The system will output:
+系统将输出：
 
-- Agent archetypes  
-- Risk factor scores  
-- MAS-level heatmap  
+- Agent 角色类型  
+- 风险因子评分  
+- MAS 级别风险分布图  
